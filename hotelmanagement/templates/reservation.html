@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservation</title>
+</head>
+<body>
+    <div>
+    <h1>
+    Reservation Details
+    </h1>
+
+    <form actions="">
+        <p><input type="text" name="" id="" placeholder="Reservation_id"></p>
+        <p><input type="date" name="" id="" placeholder="Reservation_date"></p>
+       <p><input type="text" name="" id="" placeholder="Guest_Name"></p>
+        <p><button id="submit">SUBMIT</button></p>
+            
+    </form>
+    <table>
+        <tr>
+            <th>Rervation_id</th>
+            <th>Date</th>
+            <th>Guest_Name</th>
+            <th>Gender</th>
+            <th>Nationality</th>
+            <th>Adress</th>
+            <th>Room_id</th>
+            <th>Total_bill</th>
+        </tr>
+        
+        <tr>
+        <td>R001</td>
+        <td>12/03/25</td>
+        <td>Katusiime Shakira</td>
+        <td>Female</td>
+        <td>Ugandan</td>
+        <td>kibuli</td>
+        <td>r01</td>
+        <td>150000</td>
+        </tr>
+                  
+        <tr>
+        <td>R002</td>
+        <td>13/01/25</td>
+        <td>Kato Fahad</td>
+        <td>male</td>
+        <td>Ugandan</td>
+        <td>kitintale</td>
+        <td>r02</td>
+        <td>250000</td>
+        </tr>
+                  
+        <tr>
+        <td>R003</td>
+        <td>24/05/25</td>
+        <td>Akini Hilda</td>
+        <td>Female</td>
+        <td>Kenyan</td>
+        <td>Ntinda</td>
+        <td>r03</td>
+        <td>200000</td>
+        </tr>
+    </table>
+    </div>   
+    
+    <a href="{% url 'index_page' %}">Back Page</a>
+</body>
+</html>

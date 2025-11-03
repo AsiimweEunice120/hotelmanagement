@@ -1,0 +1,60 @@
+<html lang="en">
+    {% load static %}
+    {% load crispy_forms_tags %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HOTEL MANAGEMENT SYSTEM</title>
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css'%}">
+
+    </head>
+<body>
+    <h1> Add Payment</h1>
+    <div class="container">
+    <form method="POST">
+        {% csrf_token %}
+        {{form|crispy}}
+        <input type="submit" class="btn btn-success">
+    </form>
+    {% if message %}
+    {{message}}
+    {% endif %}
+
+    <table class="table table-striped">
+  <thead>
+    <tr>
+      <th scope="col">Reservation</th>
+      <th scope="col">Amount</th>
+      <th scope="col">Payment</th>
+      <th scope="col">Method</th>
+      <th scope="col">Status</th>
+
+    </tr>
+  </thead>
+  <tbody>
+    {% for payment in payments %}
+        <tr>
+            <th scope="row">{{payment.id}}</th>
+            <td>{{payment.reservation}}</td>
+            <td>{{payment.amount}}</td>
+            <td>{{payment.payment}}</td>
+            <td>{{payment.method}}</td>
+            <td>{{payment.status}}</td>
+            <td>
+                <a href="{% url 'edit_payment_page' payment.id %}">Edit</a> |
+                 <a href="{% url 'delete_payment_page' payment.id %}"
+                 onclick="return confirm('Are you sure you want to delete this payment?')">
+                 Delete
+                </a>
+            </td>
+            
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+
+    <a href="{% url 'index_page' %}">Back Page</a>
+</body>
+</html>

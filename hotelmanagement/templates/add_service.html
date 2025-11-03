@@ -1,0 +1,54 @@
+<html lang="en">
+    {% load static %}
+    {% load crispy_forms_tags %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HOTEL MANAGEMENT SYSTEM</title>
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css'%}">
+
+    </head>
+<body>
+    <h1> Add Service</h1>
+    <div class="container">
+    <form method="POST">
+        {% csrf_token %}
+        {{form|crispy}}
+        <input type="submit" class="btn btn-success">
+    </form>
+    {% if message %}
+    {{message}}
+    {% endif %}
+
+    <table class="table table-striped">
+  <thead>
+    <tr>
+      <th scope="col">Service_name</th>
+      <th scope="col">Rate</th>
+
+    </tr>
+  </thead>
+  <tbody>
+    {% for service in services %}
+        <tr>
+            <th scope="row">{{service.id}}</th>
+            <td>{{service.service_name}}</td>
+            <td>{{service.rate}}</td>
+            <td>
+                <a href="{% url 'edit_service_page' service.id %}">Edit</a> |
+                 <a href="{% url 'delete_service_page' service.id %}"
+                 onclick="return confirm('Are you sure you want to delete this Service?')">
+                 Delete
+                </a>
+            </td>
+            
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+
+    <a href="{% url 'index_page' %}">Back Page</a>
+</body>
+</html>

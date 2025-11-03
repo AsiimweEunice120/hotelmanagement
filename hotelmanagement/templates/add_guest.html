@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+    {% load static %}
+    {% load crispy_forms_tags %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HOTEL MANAGEMENT SYSTEM</title>
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css'%}">
+
+    </head>
+<body>
+    <h1> Add Guest</h1>
+    <div class="container">
+    <form method="POST">
+        {% csrf_token %}
+        {{form|crispy}}
+        <input type="submit" class="btn btn-success">
+    </form>
+    {% if message %}
+    {{message}}
+    {% endif %}
+
+    <table class="table table-striped">
+  <thead>
+    <tr>
+      <th scope="col">Guest_name</th>
+      <th scope="col">contact</th>
+      <th scope="col">Gender</th>
+      <th scope="col">Nationality</th>
+      <th scope="col">Email</th>
+      <th scope="col">Total_Bill</th>
+
+    </tr>
+  </thead>
+  <tbody>
+    {% for guest in guests %}
+        <tr>
+            <th scope="row">{{guest.id}}</th>
+            <td>{{guest.guest_name}}</td>
+            <td>{{guest.contact}}</td>
+            <td>{{guest.gender}}</td>
+            <td>{{guest.nationality}}</td>
+            <td>{{guest.email}}</td>
+            <td>{{guest.total_bill}}</td>
+            <td>
+                <a href="{% url 'edit_guest_page' guest.id %}">Edit</a> |
+                 <a href="{% url 'delete_guest_page' guest.id %}"
+                 onclick="return confirm('Are you sure you want to delete this guest?')">
+                 Delete
+                </a>
+            </td>
+            
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+
+    <a href="{% url 'index_page' %}">Back Page</a>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee</title>
+
+</head>
+<body>
+    <div>
+        <h1>Employee Details</h1>
+        <form id="employeeForm">
+            <p><input type="text" id="firstName" placeholder="First name"></p>
+            <p><input type="text" id="contact" placeholder="Contact"></p>
+            <p><input type="text" id="position" placeholder="Position"></p>
+            <p><button type="submit">SUBMIT</button></p>
+            <p id="errorMsg" class="error"></p>
+        </form>
+
+        <table>
+            <tr>
+                <th>emp_id</th>
+                <th>first name</th>
+                <th>last name</th>
+                <th>Gender</th>
+                <th>Contact</th>
+                <th>Age</th>
+                <th>Address</th>
+                <th>Employee_position</th>
+            </tr>
+            <tr>
+                <td>E001</td>
+                <td>Namubiru</td>
+                <td>Aminah</td>
+                <td>Female</td>
+                <td>0750497074</td>
+                <td>22</td>
+                <td>kibuli</td>
+                <td>waitress</td>
+            </tr>
+            <tr>
+                <td>E002</td>
+                <td>Nasanga</td>
+                <td>Haula</td>
+                <td>Female</td>
+                <td>0765243823</td>
+                <td>23</td>
+                <td>kasanga</td>
+                <td>Cashier</td>
+            </tr>
+            <tr>
+                <td>E003</td>
+                <td>Nagobi</td>
+                <td>Aqiirah</td>
+                <td>Female</td>
+                <td>0750494574</td>
+                <td>25</td>
+                <td>Mukono</td>
+                <td>Recieponist</td>
+            </tr>
+            <tr>
+                <td>E004</td>
+                <td>Matovu</td>
+                <td>Muhammad</td>
+                <td>Male</td>
+                <td>0723497074</td>
+                <td>26</td>
+                <td>kitintale</td>
+                <td>waiter</td>
+            </tr>
+            <tr>
+                <td>E005</td>
+                <td>Bukenya</td>
+                <td>Umar</td>
+                <td>Male</td>
+                <td>0723497456</td>
+                <td>27</td>
+                <td>Naguru</td>
+                <td>waiter</td>
+            </tr>
+        </table>
+    </div>
+
+    <a href="{% url 'index_page' %}">Back Page</a>
+    </body>
+    </html>
