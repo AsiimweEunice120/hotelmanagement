@@ -12,7 +12,7 @@ admin.site.register(Employee,EmployeeAdmin)
 
 
 class GuestAdmin(admin.ModelAdmin):
-    list_display=("guest_name","contact","gender","nationality","email","total_bill")
+    list_display=("guest_name","contact","gender")
 
 admin.site.register(Guest,GuestAdmin)
 
@@ -42,7 +42,7 @@ admin.site.register(Reservation,RerservationAdmin)
 
 
 class RoomAdmin(admin.ModelAdmin):
-    list_display=("room_number","room_type","is_available")
+    list_display=("room_number","room_type","price_per_night")
 
 admin.site.register(Room,RoomAdmin)
 

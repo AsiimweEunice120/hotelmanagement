@@ -1,16 +1,6 @@
-<!DOCTYPE html>
-<html lang="en">
-    {% load crispy_forms_tags %}
-    {% load static %}
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>HOTEL MANAGEMENT SYSTEM</title>
-    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
-
-    </head>
-<body>
+{% extends "./base.html" %}
+{% load crispy_forms_tags %}
+{% block content %}
     <h1>Edit - {{employee.name}}</h1>
 
     <div class="container">
@@ -28,5 +18,4 @@
         </form>
     </div>
 
-</body>
-</html>
+{% endblock content%}

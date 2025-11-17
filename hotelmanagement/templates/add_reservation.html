@@ -1,15 +1,6 @@
-<html lang="en">
-    {% load static %}
-    {% load crispy_forms_tags %}
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>HOTEL MANAGEMENT SYSTEM</title>
-    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css'%}">
-
-    </head>
-<body>
+{% extends "./base.html" %}
+{% load crispy_forms_tags %}
+{% block content %}
     <h1> Add Reservation</h1>
     <div class="container">
     <form method="POST">
@@ -24,6 +15,7 @@
     <table class="table table-striped">
   <thead>
     <tr>
+      <th scope="col">ID</th>
       <th scope="col">Guest</th>
       <th scope="col">Room</th>
       <th scope="col">Check_in</th>
@@ -44,12 +36,15 @@
             <td>{{reservation.date_reserved}}</td>
             <td>{{reservation.num_of_guests}}</td>
             <td>
-                <a href="{% url 'edit_reservation_page' reservation.id %}">Edit</a> |
-                 <a href="{% url 'delete_reservation_page' reservation.id %}"
-                 onclick="return confirm('Are you sure you want to delete this Reservation?')">
-                 Delete
-                </a>
-            </td>
+                      
+            <td class="d-flex">
+                <a href="{% url 'edit_reservation_page' reservation.id %}" class="btn btn-sm btn-info me-1" title="Edit">
+                  <i class="fas fa-edit"></i>
+                </a>
+                <a href="{% url 'delete_reservation_page' reservation.id %}" class="btn btn-sm btn-danger" title="Delete"        onclick="return confirm('Are you sure you want to delete this reservation?')">
+                  <i class="fas fa-trash"></i>
+                </a>
+            </td> 
             
     </tr>
     {% endfor %}
@@ -58,5 +53,5 @@
 </div>
 
     <a href="{% url 'index_page' %}">Back Page</a>
-</body>
-</html>
+
+    {% endblock content%}

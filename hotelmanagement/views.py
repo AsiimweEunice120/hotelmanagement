@@ -1,10 +1,14 @@
 from django.shortcuts import render,redirect
+from django.contrib.auth.forms import UserCreationForm
+
+from django.contrib.auth.decorators import login_required
+from django.contrib.auth import logout
 
 from hotelmanagement.models import Guest,Employee,Reservation,Room,Service,Payment,GuestService
 from hotelmanagement.forms import GuestForm,EmployeeForm,RoomForm,ReservationForm,PaymentForm,ServiceForm,GuestServiceForm
 
 # Create your views here.
-
+@login_required
 def index_view(request):
     return render(request,'index.html')
 
@@ -22,6 +26,7 @@ def reservation_view(request):
 def room_view(request):
     return render(request,'room.html')
 
+@login_required
 def add_guest_view(request):
     message =''
     if request.method =="POST":
@@ -53,20 +58,24 @@ def edit_guest_view(request,guest_id):
         
         if guest_form.is_valid():
             guest_form.save()
-            message="Changes saved successfully!"
+            message="Guest Added Successfully!"
+            return redirect(add_guest_view)
+            
         else:
             message="Form has Invalid data"    
             
     else:
         guest_form = GuestForm(instance=guest)
         
-    context = {
+        context = {
         'form':guest_form,
-        'guest':guest,
+        'employee':guest,
         'message':message,
     }     
     
-    return render(request,'edit_guest.html',context)
+    return render(request,'edit_employees.html',context)
+    
+    
 
 
 def delete_guest_view(request,guest_id)   :
@@ -111,6 +120,8 @@ def edit_employee_view(request,employee_id):
         if employee_form.is_valid():
             employee_form.save()
             message="Changes saved successfully!"
+            
+            return redirect(add_employee_view)
         else:
             message="Form has Invalid data"    
             
@@ -123,7 +134,7 @@ def edit_employee_view(request,employee_id):
         'message':message,
     }     
     
-    return render(request,'edit_employee.html',context)
+    return render(request,'edit_employees.html',context)
 
 
 def delete_employee_view(request,employee_id)   :
@@ -143,6 +154,7 @@ def add_room_view(request):
         if room_form.is_valid():
             room_form.save()
             message="Room Added Successfully"
+            
             
     else:
         room_form = RoomForm()  
@@ -167,6 +179,8 @@ def edit_room_view(request,room_id):
         if room_form.is_valid():
             room_form.save()
             message="Changes saved successfully!"
+            
+            return redirect(add_room_view)
         else:
             message="Form has Invalid data"    
             
@@ -222,6 +236,8 @@ def edit_service_view(request,service_id):
         if service_form.is_valid():
             service_form.save()
             message="Changes saved successfully!"
+            
+            return redirect(add_service_view)
         else:
             message="Form has Invalid data"    
             
@@ -279,6 +295,7 @@ def edit_payment_view(request,payment_id):
         if payment_form.is_valid():
             payment_form.save()
             message="Changes saved successfully!"
+            return redirect(add_payment_view)
         else:
             message="Form has Invalid data"    
             
@@ -335,6 +352,9 @@ def edit_guest_service_view(request,guest_service_id):
         if guest_service_form.is_valid():
             guest_service_form.save()
             message="Changes saved successfully!"
+            
+            return redirect(add_guest_service_view)
+            
         else:
             message="Form has Invalid data"    
             
@@ -364,7 +384,12 @@ def add_reservation_view(request):
         
         if reservation_form.is_valid():
             reservation_form.save()
+            reservation_instance= reservation_form.save()
+            
+            days_stayed=reservation_instance.num_of_days_calc
+            print(f"The guest stayed for {days_stayed} days")
             message="Reservation Added Successfully"
+            
             
     else:
         reservation_form = ReservationForm()  
@@ -389,6 +414,8 @@ def edit_reservation_view(request,reservation_id):
         if reservation_form.is_valid():
             reservation_form.save()
             message="Changes saved successfully!"
+            
+            return redirect(add_reservation_view)
         else:
             message="Form has Invalid data"    
             
@@ -409,4 +436,31 @@ def delete_reservation_view(request,reservation_id)   :
     reservation.delete() 
     
     return redirect(add_reservation_view) 
-       
+
+
+def sign_up_view(request):
+
+    if request.method =="POST":
+        sign_up_form = UserCreationForm(request.POST)
+        
+        if sign_up_form.is_valid():
+            sign_up_form.save()
+            message="user created successfully!"
+            
+        else:
+            
+            message ="something went wrong"    
+    else:
+        sign_up_form = UserCreationForm()   
+        
+    context={
+        'form':sign_up_form,
+
+    }    
+    
+    return render(request,'registration/sign_up.html',context)
+
+
+def logout_view(request):
+    logout(request)
+    return redirect("login")

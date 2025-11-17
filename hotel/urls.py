@@ -15,7 +15,7 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path
+from django.urls import path,include
 
 from hotelmanagement import views
 
@@ -24,6 +24,9 @@ from hotelmanagement import views
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('',views.index_view,name='index_page'),
+    path('sign_up/',views.sign_up_view,name='sign_up_page'),
+    path('accounts/logout/',views.logout_view,name='logout'),
+    path('accounts/', include('django.contrib.auth.urls')),
     path('employee/',views.employee_view,name='employee_page'),
     path('guest_service/',views.guest_service_view,name='guest_service_page'),
     path('reservation/',views.reservation_view,name='reservation_page'),
@@ -31,7 +34,7 @@ urlpatterns = [
     path('add_guest/',views.add_guest_view,name="add_guest_page"),
     path('edit_guest/<int:guest_id>/',views.edit_guest_view,name="edit_guest_page"),
     path('delete_guest/<int:guest_id>/',views.delete_guest_view,name="delete_guest_page"),
-    path('add_employee/',views.add_employee_view,name="add_employee_page"),
+    path('add_employees/',views.add_employee_view,name="add_employee_page"),
     path('edit_employee/<int:employee_id>/',views.edit_employee_view,name="edit_employee_page"),
     path('delete_employee/<int:employee_id>/',views.delete_employee_view,name="delete_employee_page"),
     path('add_reservation/',views.add_reservation_view,name="add_reservation_page"),

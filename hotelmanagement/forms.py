@@ -1,5 +1,6 @@
 from django.forms import ModelForm
 
+
 from hotelmanagement.models import Guest,Employee,Room,Reservation,Payment,Service,GuestService
 
 class GuestForm(ModelForm):
@@ -40,5 +41,11 @@ class GuestServiceForm(ModelForm):
     class Meta:
         model = GuestService
         fields = '__all__'
+        
+        
+   
+        
+
+        
         
                                                      
